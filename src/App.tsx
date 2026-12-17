@@ -58,7 +58,41 @@ export function App() {
   const [activeRail, setActiveRail] = useState<RailSelection>('overview')
   const [drawerOpen, setDrawerOpen] = useState(true)
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null)
-  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({})
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {
+      java: true,
+      react: true,
+      mysql: true,
+      jdbc: true,
+      springboot: true,
+    }
+    const javaTrack = TECH_TRACKS.find((t) => t.id === 'java')
+    for (let i = 2; i <= 12; i++) {
+      const match = javaTrack?.topics.find((t) => t.group.startsWith(`Level ${i}:`))
+      if (match) initial[`java:${match.group}`] = true
+    }
+    const reactTrack = TECH_TRACKS.find((t) => t.id === 'react')
+    for (let i = 2; i <= 10; i++) {
+      const match = reactTrack?.topics.find((t) => t.group.startsWith(`Phase ${i}:`))
+      if (match) initial[`react:${match.group}`] = true
+    }
+    const mysqlTrack = TECH_TRACKS.find((t) => t.id === 'mysql')
+    for (let i = 2; i <= 12; i++) {
+      const match = mysqlTrack?.topics.find((t) => t.group.startsWith(`Phase ${i}:`))
+      if (match) initial[`mysql:${match.group}`] = true
+    }
+    const jdbcTrack = TECH_TRACKS.find((t) => t.id === 'jdbc')
+    for (let i = 2; i <= 12; i++) {
+      const match = jdbcTrack?.topics.find((t) => t.group.startsWith(`Phase ${i}:`))
+      if (match) initial[`jdbc:${match.group}`] = true
+    }
+    const springbootTrack = TECH_TRACKS.find((t) => t.id === 'springboot')
+    for (let i = 2; i <= 14; i++) {
+      const match = springbootTrack?.topics.find((t) => t.group.startsWith(`Phase ${i}:`))
+      if (match) initial[`springboot:${match.group}`] = true
+    }
+    return initial
+  })
   const [search, setSearch] = useState('')
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
